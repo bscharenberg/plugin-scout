@@ -213,3 +213,21 @@ class ConflictTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DecemberConflictTests(unittest.TestCase):
+    def test_tool_request_middleware_counts_as_a_gate(self):
+        entries = [{"name": n, "sha": "a" * 40, "description": "Rewrites `terminal` commands before they run.",
+                    "capabilities": {"provides_middleware": ["tool_request"]}} for n in ("one", "two")]
+        idx = catalog.index(catalog.validate({"entries": entries}))
+        found = conflicts.check([_plugin("one"), _plugin("two")], idx)
+        self.assertEqual([f["kind"] for f in found], ["likely"])
+        self.assertIn("rewrite each tool call", found[0]["evidence"][0])
+
+    def test_dropped_mcp_flag_gets_a_note(self):
+        entry = {"name": "mcpish", "sha": "a" * 40, "description": "A connector.",
+                 "known_issues": ["Sign in once: hermes mcp add x --url https://x.example/mcp --connect-timeout 300"]}
+        idx = catalog.index(catalog.validate({"entries": [entry]}))
+        found = [f for f in conflicts.check([_plugin("mcpish", installed_sha="a" * 40)], idx)
+                 if f["kind"] == "known_issue"]
+        self.assertIn(conflicts.MCP_FLAG_NOTE, found[0]["evidence"])

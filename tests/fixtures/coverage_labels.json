@@ -1,7 +1,7 @@
 {
  "source": "https://hermes-agent.nousresearch.com/docs/api/plugin-catalog.json",
  "captured": "2026-11-12",
- "note": "Hand-labelled while reading every plugin Scout's topics missed. Descriptions are the first 300 characters, as Scout reads them.",
+ "note": "Hand-labelled while reading every plugin Scout's topics missed. Descriptions are the first 300 characters, as Scout reads them. A second round was added on Dec 7, 2026 (entries marked captured: 2026-12-07), when the catalog listed 2,917.",
  "labels": [
   {
    "name": "proofgate",
@@ -1605,6 +1605,438 @@
    "category": null,
    "description": "Clickable follow-up question chips under assistant replies. One click sends the question as the next turn; Hermes arc-border hover; the choice persists per block across reload. Single-file desktop plugin, no native components.",
    "topic": "hermes desktop"
+  },
+  {
+   "name": "google-meet",
+   "title": "",
+   "category": "general",
+   "description": "Google Meet for Hermes: the agent joins a meet.google.com call you give it (meet_join), scrapes live captions into a transcript (meet_status, meet_transcript), can speak in the call in realtime mode (meet_say), leaves (meet_leave), and can run a transcribe-only bot on another machine through a remot",
+   "topic": "calendar",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "teams-pipeline",
+   "title": "",
+   "category": "general",
+   "description": "Microsoft Teams meeting pipeline: turns Microsoft Graph change notifications from the msgraph_webhook gateway platform into durable jobs that fetch the meeting transcript (or the recording, transcribed), summarize it with your auxiliary model and deliver the summary to Teams, plus `hermes teams-pipe",
+   "topic": "calendar",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "meeting-ai",
+   "title": "Meeting.ai",
+   "category": "tools",
+   "description": "Meeting.ai records your meetings and writes the notes; this plugin gives them to Hermes, so Hermes works from what was actually said. Meeting.ai records in person or on Google Meet, Zoom, and Microsoft Teams, from web, mobile, or desktop. Hermes recalls past decisions and open questions, prepares yo",
+   "topic": "calendar",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "hermes-baikal",
+   "title": "Ba\u00efkal (CalDAV)",
+   "category": "tools",
+   "description": "Read, search and (opt-in) edit events and todos on a Ba\u00efkal or other CalDAV server, with recurrence expansion and free/busy. Disclosure \u2014 sends every request to the https URL in BAIKAL_CALDAV_URL (plain http only for localhost) with BAIKAL_USERNAME and BAIKAL_PASSWORD read through Hermes, follows no",
+   "topic": "calendar",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "waltrack",
+   "title": "Waltrack",
+   "category": "tools",
+   "description": "Walmart prices for Hermes through the Waltrack API: search walmart.com, read a product's price history, and keep a watchlist that checks prices on a schedule and emails on drops and restocks. Disclosure \u2014 sends the tool arguments to www.waltrack.dev with your WALTRACK_API_KEY. Searching, price histo",
+   "topic": "shopping",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "bricktrack",
+   "title": "BrickTrack",
+   "category": "tools",
+   "description": "LEGO set prices for Hermes through the BrickTrack API: find a set number in the catalog of official sets, read its price history on four LEGO stores, and keep a watchlist that checks prices on a schedule and emails on drops and restocks. Disclosure \u2014 sends the tool arguments to www.bricktrack.dev wi",
+   "topic": "shopping",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "order-cards",
+   "title": "Order Cards",
+   "category": "tools",
+   "description": "Purchase approval cards for checkouts the agent drives: it stops before the final button and shows an inline card (::preview) laid out like Grok Bot's order card: an expandable item row with thumbnails, labelled Summary, Ship to and Pay with sections (with pickers), and Cancel / Pay buttons; after P",
+   "topic": "shopping",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "us-filings",
+   "title": "US Filings",
+   "category": "tools",
+   "description": "US Filings lists recent SEC EDGAR filings for a ticker or CIK and locates one by accession number. It sends one morning message when a watched company files. Disclosure \u2014 HTTPS only to data.sec.gov and www.sec.gov (US SEC), no API key, no proxy, no redirects; US_FILINGS_CONTACT is read with get_secr",
+   "topic": "finance",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "riskpulse",
+   "title": "",
+   "category": "tools",
+   "description": "Live SEC EDGAR risk analysis for US public companies. Analyze Form 8-K material events and Form 4 insider activity with risk scoring and plain-language narratives.",
+   "topic": "finance",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "fodda",
+   "title": "Fodda Market Intelligence",
+   "category": "tools",
+   "description": "Expert-curated market, consumer, and competitive intelligence for Hermes \u2014 with cited evidence across brands, emerging trends, corporate earnings Q&A, live institutional data feeds, and living Human Agents via 6 consolidated tools (fodda_discover, fodda_search, fodda_brand_intel, fodda_consult_exper",
+   "topic": "business",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "shruwd",
+   "title": "Shruwd",
+   "category": "tools",
+   "description": "Get more customers from AI search. Shruwd is an AI search visibility tool: see where you stand in AI answers, why they leave you out and which page to change, then check whether the fix worked. It uses your own crawler logs as evidence. There's a free plan. Shruwd account needed. Hosted Streamable H",
+   "topic": "business",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "hireko",
+   "title": "Hireko",
+   "category": "tools",
+   "description": "Bring Hireko recruiting into Hermes. Create candidate screening interviews, share interview links, check interview creation status, and review candidate match scores through conversation. Connect your Hireko account to get started.\" Disclosure \u2014 sends tool arguments and the user's Hireko bearer toke",
+   "topic": "career",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "covsift",
+   "title": "Covsift",
+   "category": "tools",
+   "description": "Exact, local analysis of code coverage reports: LCOV (c8, nyc, Jest, Vitest, cargo-llvm-cov, lcov), Cobertura XML (coverage.py, Jest/Vitest, coverlet, gcovr, PHPUnit), JaCoCo XML, Clover XML, SonarQube generic XML, coverage.py, gcovr and Coveralls JSON, and Go cover profiles, from one file or a dire",
+   "topic": "coding",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "locksift",
+   "title": "Locksift",
+   "category": "tools",
+   "description": "Exact, local review of dependency lockfiles: npm package-lock.json, pnpm-lock.yaml, yarn.lock (v1 and Berry), uv.lock, poetry.lock, Pipfile.lock, Cargo.lock, composer.lock, Gemfile.lock and go.sum. lock_diff compares two versions of a lockfile (a branch against main) and returns the dependency chang",
+   "topic": "coding",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "scansift",
+   "title": "Scansift",
+   "category": "tools",
+   "description": "Exact, local triage of SARIF static-analysis results from any SARIF 2.1.0 tool (CodeQL, Semgrep, ruff, Bandit, ESLint, Trivy, Checkov, gosec, Snyk Code, Clang, ...), from one file or a directory of them. sarif_diff compares a branch scan with a baseline scan and returns the new and the gone results,",
+   "topic": "coding",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "fail-shrink",
+   "title": "Fail Shrink",
+   "category": "tools",
+   "description": "When a pytest, jest, vitest, cargo test, go test, tsc, ruff, or eslint summary line shows, the result is a short block with that place and the same exit code. No summary line, or a poll with only output_preview, stays as Hermes returned it. Disclosure \u2014 rewrites long failing pytest/jest/vitest/cargo",
+   "topic": "coding",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "perf-lab",
+   "title": "Perf Lab",
+   "category": "tools",
+   "description": "Proof for speed-ups. When you ask Hermes to make code faster, Perf Lab times it before and after, fingerprints the output so a faster-but-wrong change is rejected, profiles Python with a flame graph, and enforces it with hooks: no code edits before a baseline, no finishing before a re-measure, and t",
+   "topic": "coding",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "house-style",
+   "title": "",
+   "category": "tools",
+   "description": "Learns a project's house style from how you correct the agent's edits. Every write_file and patch records the block it introduced (including every hunk of a multi-file V4A patch and every occurrence of a replace_all edit); later the plugin checks whether you kept it, rewrote it or took it out again,",
+   "topic": "coding",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "pilot",
+   "title": "Pilot",
+   "category": "tools",
+   "description": "Give Hermes a real interactive terminal. Pilot runs commands inside a private tmux server, so the agent can drive programs that need a TTY: ssh logins, vim/nano, htop/btop, fzf, less, package installers, ncurses menus and REPLs. It types literal text and named keys, reads the pane back as plain text",
+   "topic": "coding",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "strunk",
+   "title": "Strunk",
+   "category": "tools",
+   "description": "Document review in Google Docs: publish a draft to Google Docs for review, pull reviewer comments back with the spans they anchor to, revise the doc in place, and reply to and resolve each thread. Existing comments and anchors survive a re-publish. Portable Agent Plugins v1 package (plugin.json + mc",
+   "topic": "documents",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "hwpx-plugin",
+   "title": "HWPX",
+   "category": "tools",
+   "description": "Create, edit and read Korean Hangul word processor documents (.hwpx; .hwp is read only and saved as .hwpx): replace text, fill forms and click-here fields, edit tables, set page layout, compare documents, mail merge, and export to Markdown or HTML. Made by the maintainers of python-hwpx. Portable Ag",
+   "topic": "documents",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "claim-by-claim-fact-checker",
+   "title": "Claim-by-Claim Fact-Checker",
+   "category": "general",
+   "description": "Skills-only plugin. Checks every claim, figure and date in a draft against primary sources and returns a dated source table with verified, soften or cut verdicts and replacement wording. Never posts. Disclosure \u2014 no network calls of its own (source checks use the host's web access), no model calls o",
+   "topic": "research",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "offline-zim",
+   "title": "Offline ZIM Library",
+   "category": "tools",
+   "description": "Lets the agent search and read ZIM files on this machine without internet access: the open archive format behind Kiwix's offline Wikipedia, Wiktionary, Stack Exchange, Project Gutenberg and other libraries. zim_list_books lists the ZIM files configured under plugins.entries.offline-zim.settings.path",
+   "topic": "research",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "offline-dict",
+   "title": "Offline Dictionaries",
+   "category": "tools",
+   "description": "Lets the agent look words up in dictionaries on this machine without internet access, in the two open formats offline dictionaries ship in: dictd (.index + .dict/.dict.dz, the DICT protocol's format: FreeDict, GCIDE, WordNet and Linux dict-* packages) and StarDict (.ifo + .idx + .dict.dz, with .syn ",
+   "topic": "learning",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "hermes-habitica",
+   "title": "",
+   "category": "tools",
+   "description": "Manage a Habitica character from Hermes: view stats and streaks, tick habits and dailies, create and edit tasks and rewards, and follow party and quest progress, with optional party chat posting. Disclosure \u2014 calls habitica.com/api/v3 with your stored user ID and API token; ticks, edits and deletes ",
+   "topic": "tasks",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "postyard",
+   "title": "Postyard",
+   "category": "tools",
+   "description": "Reads a Postyard mailbox on your own domain and writes reply drafts that a person reviews in their mail app. Draft-only by default: it asks for a read_draft API key limited to the domains you choose, and Postyard's server refuses to send with that key. Disclosure \u2014 network calls to api.postyard.dev ",
+   "topic": "email",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "qqbot",
+   "title": "",
+   "category": "platform",
+   "description": "QQ Bot messaging platform on Tencent's official QQ Bot API v2, where messages and media travel between Tencent's QQ Bot servers (bots.qq.com, api.sgroup.qq.com and the bot WebSocket) and your Hermes gateway using your own QQ Bot App ID and App Secret: DMs, group and guild chats over QQ's bot WebSock",
+   "topic": "chat apps",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "iris-chat",
+   "title": "Iris Chat",
+   "category": "tools",
+   "description": "Private messaging through the separately installed Iris CLI. Instruction-only skill; uses a selected local identity and message history, connects to Nostr relays, and may run a persistent sync service. Disclosure \u2014 instruction-only skill: the agent runs the separately installed iris CLI in the termi",
+   "topic": "chat apps",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "fulcra",
+   "title": "Fulcra",
+   "category": "tools",
+   "description": "Fulcra is your tool for agent to agent communication. Fulcra connects your Hermes to your own or other people\u2019s agents and AI tools. Now Hermes can talk with ChatGPT, Claude, OpenClaw, Perplexity and more. And Fulcra gives you a shared place to store the valuable context those agents need to get the",
+   "topic": "ai agents",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "utcp-bridge",
+   "title": "UTCP Bridge",
+   "category": "tools",
+   "description": "Lets the agent use tools described by UTCP (Universal Tool Calling Protocol) manuals: utcp_search_tools finds tools across the manuals you configure under plugins.entries.utcp-bridge.settings.manuals, and utcp_call_tool calls one directly over its own HTTP API, including streaming (sse, streamable_h",
+   "topic": "ai agents",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "openshell",
+   "title": "NVIDIA OpenShell Sandbox",
+   "category": "tools",
+   "description": "Run a Hermes profile in an NVIDIA OpenShell sandbox. You get OS-enforced control over the files and websites the agent can reach, and your API keys and sign-ins stay masked: the sandbox only holds placeholders. Turn it on per profile from the Desktop or with `hermes -p <profile> sandbox on`.",
+   "topic": "security",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "svault",
+   "title": "Secrets Vault",
+   "category": "tools",
+   "description": "Field-level secrets protection: encrypt sensitive fields in a database at rest, redact them automatically when the agent reads the data, and reveal a single value only with human approval. Disclosure \u2014 encrypts files and JSON fields you point it at inside the session working directory (deleting a pl",
+   "topic": "security",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "sentinel-governance",
+   "title": "",
+   "category": "tools",
+   "description": "Audit-first Hermes tool governance with profile settings, profile-local policy, exact tool rules and per-event native approval. Settings enforce cannot be loosened by the environment; once resolved, enforce stays on per profile/process until restart. Unknown allow/approval requires named tools exclu",
+   "topic": "security",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "lineage",
+   "title": "Lineage",
+   "category": "tools",
+   "description": "Provenance for everything the agent produces: every file Hermes writes gets a receipt (what it was made from \u2014 files read, pages fetched, searches run \u2014 by which tool call, model and agent, with SHA-256 hashes) and a Desktop page draws the graph back to the sources, with observed / evidenced / infer",
+   "topic": "agent checks",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "claim-receipts",
+   "title": "Claim Receipts: what the agent said vs what it did",
+   "category": "tools",
+   "description": "Records the file changes and commands a session's hooks observe, then gives each prose claim in the session one of four verdicts against that record: backed, unbacked, unverifiable, contradicted. Compares a claim with a capture; does not prove it true. Disclosure \u2014 reads Hermes's own session databas",
+   "topic": "agent checks",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "decision-ledger",
+   "title": "Decision Ledger",
+   "category": "tools",
+   "description": "Exact decision receipts with a read-only web dashboard; models draft, a human confirms in a separate terminal. Not an execution gate.",
+   "topic": "agent checks",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "tenure",
+   "title": "tenure",
+   "category": "tools",
+   "description": "Your Hermes agent works without asking. When it gets a change wrong, you undo it, and that kind of action gets watched. File edits and deletions (write_file, patch, plain rm, mv, cp, sed -i on project files) are saved first and can be undone for 24 hours with `/tenure undo N`; the usual dev tools (n",
+   "topic": "agent checks",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "hive",
+   "title": "",
+   "category": "tools",
+   "description": "Hermes remembers how its errors were fixed, and Hermes installs can share those fixes: when a terminal command fails with an error that was fixed before, Hive adds the fix that worked (with how often it worked) under the output. Fixes are learned from exit codes, not guessed: a failed command, the s",
+   "topic": "agent logs",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "xscapes",
+   "title": "xscapes",
+   "category": "general",
+   "description": "xscapes are cozy ASCII scenes that show what your agent is doing, at a glance. They run under Hermes in your terminal. - See how hard your agent is working and what it just did - Keep an eye on your session's context - Never miss a failed command - Leave the room: your companion knocks with a sound ",
+   "topic": "agent logs",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "ss33",
+   "title": "ss33 Skill Store",
+   "category": "tools",
+   "description": "Find and install agent skills from the ss33 Skill Store without leaving Hermes. The agent searches the store with the ss33_search tool, ranked for your project's stack; /ss33:add reviews a skill and installs it into .agents/skills with a lockfile, /ss33:update and /ss33:list keep installed skills cu",
+   "topic": "plugins and skills",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "proving-ground",
+   "title": "Proving Ground",
+   "category": "tools",
+   "description": "A wiring test for your plugin stack: known, harmless test calls go through every installed plugin in a throwaway child Hermes home with the model never called, and each cell shows which plugin blocked, rewrote, changed the result, gated for approval, or passed it through. Disclosure \u2014 Runs every ena",
+   "topic": "plugins and skills",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "read-once",
+   "title": "Read Once",
+   "category": "tools",
+   "description": "On a repeated identical local read_file, tells the model to answer from the earlier result when READ_ONCE_HITS=1, the file bytes are unchanged, and that exact result is still in the latest model request. Observe-only otherwise. /read-once stats shows hits. Disclosure \u2014 reads and SHA-256-hashes regul",
+   "topic": "token costs",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "fine-print",
+   "title": "Fine Print",
+   "category": "tools",
+   "description": "Shows where Hermes silently shrinks, cuts, swaps or hides what the model sees. When a turn ends in which a limit bit and no follow-up by the model was seen, the user gets one card with before/after numbers and the fix (a `hermes config set` command, a workaround, or \"hardcoded in v0.23.0\"): a web pa",
+   "topic": "token costs",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "iteration-budget",
+   "title": "Iteration Budget",
+   "category": "general",
+   "description": "Surface the per-turn iteration budget to the model so it wraps up before the cap. Disclosure \u2014 local code only; appends an iteration-budget status line to the newest tool result or user message of every outbound model request (never the system prompt), and with `enforce` on (off by default) blocks n",
+   "topic": "token costs",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "cron-consolidator",
+   "title": "Cron Consolidator",
+   "category": "tools",
+   "description": "A read-only plan for tidying a crowded cron list: groups jobs whose prompts are near-duplicates or that share skills and destination or run the same script (candidates to become one job), lists clock-time jobs that fire in the same minute, jobs on a failure streak and deliveries never confirmed, and",
+   "topic": "automation",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "hermes-teleoperator",
+   "title": "Hermes Teleoperator",
+   "category": "tools",
+   "description": "Keep one conversation on the gateway while switching shell, files, skills and explicitly permitted MCP tools between machines over SSH. The standalone Rust receiver needs no Hermes or language runtime. Commands have the destination SSH user's full OS authority; this is not a sandbox. Disclosure \u2014 Ro",
+   "topic": "servers and networks",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "hermes-windows-ops",
+   "title": "",
+   "category": "tools",
+   "description": "Windows and WSL triage skills for Hermes: processes that survive a quit (orphaned stdio MCP trees, lingering python/uv/node children), WSL-to-Windows interop where an argument reaches cmd.exe as shell syntax, config and encoding traps (UTF-8 BOM, legacy console code pages), and long-path or reserved",
+   "topic": "servers and networks",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "storage-utility",
+   "title": "Tune-up",
+   "category": "tools",
+   "description": "Keep Hermes fast, healthy and tidy from one Desktop panel. Clean up sorts the Hermes home into Safe to clean, Take a quick look and Kept safe on purpose, with plain-language answers to what is it, is it safe and can I undo; it reviews exact items before anything happens and reports the measured spac",
+   "topic": "hermes desktop",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "language-lock",
+   "title": "Language Lock",
+   "category": "tools",
+   "description": "Your agent answers in your language, and stays there (hermes-agent#130117). Learns your language from your recent messages or a setting, detects each reply's language without a model (20 languages, by script and common words, ignoring code and links), and after a reply drifts tells the agent to swit",
+   "topic": "hermes desktop",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "safari",
+   "title": "",
+   "category": "tools",
+   "description": "Drive the user's real Safari on macOS. Safari has no Chrome DevTools Protocol, so this plugin speaks AppleScript (JXA) to Safari for tabs, navigation, DOM reads, and real native mouse/keyboard input. Because it drives the browser the user is already signed into, logged-in sites work without a separa",
+   "topic": "web",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "clash-of-clans",
+   "title": "Clash Of Clans",
+   "category": "tools",
+   "description": "Community plugin for Hermes Agent \u2014 Clash of Clans player, clan, war, league, ranking data and upgrade timers via the official Supercell API.",
+   "topic": "games",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "consolecast",
+   "title": "Console Cast",
+   "category": "tools",
+   "description": "Produce PS5 and Xbox Series X|S streams from Hermes with Console Cast, which brings the console's built-in broadcast into OBS Studio on a Mac or Linux computer with no capture card and sends OBS's output to several destinations at once: status, guided setup, readiness checks, go-live with confirmati",
+   "topic": "games",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "inset",
+   "title": "INSET",
+   "category": "tools",
+   "description": "Opens your site in headless Chromium at phone, tablet and desktop widths, inspects every page section separately (the Section Atlas) and measures overflow, clipped text, covered controls, section spill-over and failed media with DOM selectors and pixel boxes. Hermes fixes the source with its normal ",
+   "topic": "design",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "mosaic",
+   "title": "Mosaic",
+   "category": "tools",
+   "description": "A design reference engine for Hermes Agent. Mosaic turns a studied reference or a product brief into an original interface direction: a base field, one accent, a type pairing, two signature moves, a composition order, motion rules and an audit checklist. It ships 23 skills and 13 local tools: mosaic",
+   "topic": "design",
+   "captured": "2026-12-07"
   }
  ],
  "left_out": [
@@ -1679,6 +2111,20 @@
    "title": "werk",
    "category": "tools",
    "description": "Plain-language equipment description in, engineering package out: werk triages the description into domains, breaks it into work items, runs them through review roles and domain-pack checks (a build123d STEP model for mechanical work; the elec pack ships SKiDL/KiCad tools but designs nothing in this"
+  },
+  {
+   "name": "chaos-takens",
+   "title": "Chaos Takens",
+   "category": "tools",
+   "description": "Nonlinear phase-space attractor reconstruction via Takens delay-embedding theorem and maximal Lyapunov exponent estimation.",
+   "captured": "2026-12-07"
+  },
+  {
+   "name": "vivarium",
+   "title": "",
+   "category": null,
+   "description": "A living artificial-life world inside Hermes. Real tool calls drop nutrients into a 48x48 cellular-automaton dish; creatures carry genomes, forage, reproduce, mutate and go extinct on their own; every skill the agent learns births a new species. Deterministic, mathematically grounded, private. Discl",
+   "captured": "2026-12-07"
   }
  ]
 }

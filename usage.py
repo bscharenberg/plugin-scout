@@ -272,12 +272,54 @@ MORE_CATALOG = {
                    r"|\bbudget guard\w*|\bdollar figures\b",
     "hermes desktop": r"\blanguage pack\b|\bui translation\b|\bfollow-up (?:question )?chips\b",
 }
+# A second round, from reading every plugin still missed when the catalog reached 2,917 (Dec 7, 2026).
+# tests/test_coverage.py and fixtures/coverage_labels.json hold examples from this round too.
+MORE_CATALOG_DEC = {
+    "calendar": r"\bgoogle[- ]meet\b|\bmicrosoft teams\b|\bmeeting (?:notes|transcripts?|pipeline)\b|\byour meetings\b"
+                r"|\bcaldav\b|\bfree/busy\b",
+    "shopping": r"\bprice histor(?:y|ies)\b|\bpurchase approval\b|\bblind box\b",
+    "finance": r"\bedgar\b|\bsec filings?\b|\binsider (?:activity|trading)\b|\bcorporate earnings\b",
+    "business": r"\bcompetitive intelligence\b|\bmarket intelligence\b|\bmore customers\b|\bsearch visibility\b"
+                r"|\bgtm\b",
+    "career": r"\brecruit(?:ing|ers?|ment)\b|\bcandidate screening\b|\byour cv\b",
+    "coding": r"\bcode coverage\b|\blockfiles?\b|\bsarif\b|\bstatic[- ]analysis\b|\bpytest\b|\bvitest\b|\bcargo test\b"
+              r"|\b(?:system)?verilog\b|\bflame graph\b|\bmake code faster\b|\bthe agent's edits\b|\bman pages\b"
+              r"|\btmux\b|\bincident reviews?\b",
+    "design": r"\bdesign reference\b|\bscreenshot review\b|\b(?:phone|tablet) and desktop widths\b",
+    "documents": r"\bword processor\b|\bgoogle docs\b|\bdocument review\b|\bdiagrams?\b",
+    "research": r"\bfact-check(?:er|s|ing)?\b|\bprimary sources\b|\bwithout internet access\b|\bexoplanet\w*"
+                r"|\bsymbolic computation\b|\blean 4\b",
+    "learning": r"\blook words up\b",
+    "tasks": r"\bhabitica\b|\bgoal plans?\b|\bfocus block\b",
+    "email": r"\bmailbox\b",
+    "chat apps": r"\bqq ?bot\b|\bdingtalk\b|\bwecom\b|\bweixin\b|\bxmpp\b|\bprivate messaging\b",
+    "ai agents": r"\bagent to agent\b|\bagent messaging\b|\bcommittee of (?:ai )?models\b|\bagent builders\b"
+                 r"|\b(?:agent|b2a) marketplace\b|\bbusiness to agent\b|\btool calling protocol\b|\byour agents' plans\b",
+    "security": r"\bopenshell\b|\bsecrets protection\b|\bencrypt\w* sensitive\b|\btool governance\b|\badmission control\b|\bstanding rules\b"
+                r"|\bbrowser authority\b|\bopensnitch\b|\bmitre\b|\bsafety shield\b|\bldap\b|\bactive directory\b"
+                r"|\brisky behaviou?rs?\b",
+    "agent checks": r"\bprovenance for\b|\bhash-chained\b|\bdecision receipts\b|\bcheckable receipts\b|\bwhat the agent said\b"
+                    r"|\bverify the seal\b|\breusable regression\b|\bgets a change wrong\b|\bwithout evidence\b"
+                    r"|\breliability testing\b|\bbroken links\b|\bfreshness (?:labels|sidecar)\b",
+    "agent logs": r"\btool failures\b|\berrors were fixed\b|\boutcome logs\b|\bwhat your agent is doing\b|\blive status\b",
+    "plugins and skills": r"\bskill store\b|\bskill set\b|\bplugin stack\b",
+    "token costs": r"\bwhat the model sees\b|\bbounded tool outputs\b|\brepeated identical\b|\bworking context\b"
+                   r"|\biteration budget\b|\bprompt caching\b",
+    "automation": r"\bcron (?:list|jobs?)\b|\bcronjob_manage\b",
+    "servers and networks": r"\bover ssh\b|\bwsl\b|\bon your server\b",
+    "hermes desktop": r"\bdesktop (?:panel|page)\b|\blocali[sz]ation for\b|\bin your language\b",
+    "web": r"\bsafari\b|\bflaresolverr\b|\bcloudflare-walled\b|\bheadless chromium\b",
+    "games": r"\bclash of clans\b|\bsupercell\b|\bps5\b|\bxbox\b",
+    "legal": r"\bapostille\b|\bnotary\b",
+}
 MORE_USER = {
     "smart home": r"\bprinters?\b|\brobot\w*|\bmy phone\b|\bandroid\b|\barduino\b|\besp32\b",
-    "finance": r"\bwallets?\b|\btrading\b|\bpolymarket\b|\bportfolio\b",
+    "finance": r"\bwallets?\b|\btrading\b|\bpolymarket\b|\bportfolio\b|\bsec filings?\b|\bedgar\b",
+    "calendar": r"\bgoogle meet\b|\bzoom calls?\b|\bteams meetings?\b|\bmeeting notes\b",
 }
-for _topic, _extra in MORE_CATALOG.items():
-    TOPICS[_topic]["catalog"] += "|" + _extra
+for _more in (MORE_CATALOG, MORE_CATALOG_DEC):
+    for _topic, _extra in _more.items():
+        TOPICS[_topic]["catalog"] += "|" + _extra
 for _topic, _extra in MORE_USER.items():
     TOPICS[_topic]["user"] += "|" + _extra
 

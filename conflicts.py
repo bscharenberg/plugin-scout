@@ -20,8 +20,9 @@ except ImportError:  # loaded as a plain module (tests)
     import sanitize
 
 try:
-    from . import settings, usage
+    from . import compat, settings, usage
 except ImportError:  # loaded as a plain module (tests)
+    import compat
     import settings
     import usage
 
@@ -32,7 +33,8 @@ logger = logging.getLogger(__name__)
 # Turn-level hooks (pre_llm_call and friends) are deliberately not here: they
 # do not sit in front of individual tool calls.
 GATE_HOOKS = {"pre_tool_call", "transform_tool_result", "transform_terminal_output"}
-GATE_MIDDLEWARE = {"tool_execution"}
+# tool_request middleware rewrites a call's arguments before guards and approvals see them.
+GATE_MIDDLEWARE = {"tool_execution", "tool_request"}
 
 # Built-in tools worth tracking, with patterns that mean "this plugin acts on it".
 # Generic English words (memory, terminal, patch) need a stronger signal than
@@ -83,6 +85,7 @@ def _profile(plugin: dict[str, Any], entry: Optional[dict[str, Any]]) -> dict[st
         "catalog_sha": (entry or {}).get("sha"),
         "installed_version": plugin.get("version"),
         "catalog_version": (entry or {}).get("version"),
+        "requires_hermes": (entry or {}).get("requires_hermes"),
         "known_issues": list((entry or {}).get("known_issues") or []),
         "in_catalog": entry is not None,
         "entry": entry,
@@ -93,11 +96,19 @@ def _profile(plugin: dict[str, Any], entry: Optional[dict[str, Any]]) -> dict[st
 GATE_PLAIN = {"pre_tool_call": "check each tool call before it runs",
               "transform_tool_result": "rewrite what a tool returns",
               "transform_terminal_output": "rewrite terminal output",
-              "tool_execution": "wrap each tool call"}
+              "tool_execution": "wrap each tool call",
+              "tool_request": "rewrite each tool call before it runs"}
 TOOL_PLAIN = {"memory": "memory saves", "terminal": "terminal commands", "write_file": "file writes",
               "patch": "file edits", "read_file": "file reads", "execute_code": "code runs",
               "web_search": "web searches", "web_extract": "page reads", "send_message": "messages you send",
               "delegate_task": "subagent tasks", "skill_manage": "skill changes", "cronjob": "scheduled jobs"}
+
+
+# Hermes's simpler `hermes mcp` CLI (Dec 2026) dropped --connect-timeout, but older catalog notes still
+# tell you to pass it. Say so wherever Scout repeats one of those notes.
+_OLD_MCP_FLAG = re.compile(r"--connect-timeout\b")
+MCP_FLAG_NOTE = ("Newer Hermes versions dropped --connect-timeout from hermes mcp. "
+                 "If the command refuses it, run it without that option.")
 
 
 def _plain_tools(tools: Iterable[str]) -> str:
@@ -117,9 +128,19 @@ def _version_tuple(text):
     return tuple(parts + [0] * (4 - len(parts)))
 
 
-def _update_finding(prof):
+def _update_finding(prof, hermes_version=None):
     """Say 'update available' only when the versions show the catalog's is newer."""
     have, want = _version_tuple(prof["installed_version"]), _version_tuple(prof["catalog_version"])
+    ahead = bool(have and want and have > want)  # yours is newer: there is no update to wait for
+    blocked = None if ahead else compat.needs_newer({"requires_hermes": prof.get("requires_hermes")}, hermes_version)
+    if blocked:
+        return _finding(
+            "update", f"An update for {prof['name']} waits on Hermes {blocked}", [prof["name"]],
+            [f"The catalog's version{' ' + prof['catalog_version'] if prof.get('catalog_version') else ''}"
+             f" needs Hermes {blocked} or newer. Yours is {'.'.join(map(str, hermes_version))}.",
+             "Until then, hermes plugins update keeps the version you have."],
+            meaning="A newer version of this plugin is out, but it needs a newer Hermes first.",
+            todo=["Update Hermes: hermes update", f"Then update the plugin: {_run('update', prof)}"])
     short_have, short_want = prof["installed_sha"][:7], prof["catalog_sha"][:7]
     if have and want and want > have:
         return _finding(
@@ -169,6 +190,7 @@ def check(
     active_memory_provider: Optional[str] = None,
     enabled_only: bool = True,
     config: Optional[dict[str, Any]] = None,
+    hermes_version: Optional[tuple[int, int, int]] = None,
 ) -> list[dict[str, Any]]:
     """All findings for the installed plugins, most severe first."""
     plugins = [p for p in installed if p.get("enabled") or not enabled_only]
@@ -251,7 +273,7 @@ def check(
                          "the catalog's rules. It will not get updates."),
                 todo=[f"Remove it: {_run('remove', prof)}"], about=_about(prof)))
         if prof["installed_sha"] and prof["catalog_sha"] and prof["installed_sha"] != prof["catalog_sha"]:
-            findings.append(_update_finding(prof))
+            findings.append(_update_finding(prof, hermes_version))
         issues = settings.issue_texts(prof["known_issues"])
         for mm in settings.mismatches(issues, config or {}, plugin=prof.get("cmd")):
             guarded = settings.is_sensitive(mm["key"], prof.get("cmd"))
@@ -281,6 +303,8 @@ def check(
             evidence = [first]
             if len(issues) > 1:
                 evidence.append(f"{len(issues) - 1} more: {_run('info', prof)}")
+            if any(_OLD_MCP_FLAG.search(i) for i in issues):
+                evidence.append(MCP_FLAG_NOTE)
             label = "known issue" if len(issues) == 1 else "known issues"
             findings.append(_finding(
                 "known_issue", f"{prof['name']}: {len(issues)} {label}", [prof["name"]], evidence,
