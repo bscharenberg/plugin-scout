@@ -56,7 +56,8 @@ for _name in ("write_file", "read_file", "search_files", "execute_code", "web_se
     _TOOL_PATTERNS[_name] = [rf"\b{_name}\b"]
 _COMPILED = {tool: [re.compile(p, re.IGNORECASE) for p in pats] for tool, pats in _TOOL_PATTERNS.items()}
 
-SEVERITY = {"conflict": 3, "pulled": 3, "likely": 2, "settings": 2, "overlap": 1, "update": 1, "known_issue": 1}
+SEVERITY = {"conflict": 3, "pulled": 3, "hermes": 2, "likely": 2, "settings": 2, "overlap": 1, "update": 1,
+            "known_issue": 1}
 
 
 def tools_mentioned(text: str) -> set[str]:
@@ -86,6 +87,7 @@ def _profile(plugin: dict[str, Any], entry: Optional[dict[str, Any]]) -> dict[st
         "installed_version": plugin.get("version"),
         "catalog_version": (entry or {}).get("version"),
         "requires_hermes": (entry or {}).get("requires_hermes"),
+        "installed_requires": plugin.get("requires_hermes") or "",
         "known_issues": list((entry or {}).get("known_issues") or []),
         "in_catalog": entry is not None,
         "entry": entry,
@@ -126,6 +128,27 @@ def _version_tuple(text):
         return None
     parts = [int(p) for p in m.group(1).split(".")]
     return tuple(parts + [0] * (4 - len(parts)))
+
+
+def _wont_load_finding(prof, hermes_version=None):
+    """Hermes skips a plugin whose own range stops below the running version, as many did at 1.0."""
+    mine = prof.get("installed_requires") or ""
+    ceiling = compat.too_new({"requires_hermes": mine}, hermes_version)
+    if not ceiling:
+        return None
+    yours = ".".join(map(str, hermes_version))
+    fixed = (prof.get("catalog_sha") and prof["catalog_sha"] != prof.get("installed_sha")
+             and compat.satisfies(prof.get("requires_hermes"), hermes_version))
+    todo = ([f"Update it to the catalog's version, which supports Hermes {yours}: {_run('update', prof)}"]
+            if fixed else
+            [f"Check for a newer version: {_run('update', prof)}",
+             f"If there is none yet, turn it off until there is: {_run('disable', prof)}"])
+    return _finding(
+        "hermes", f"{prof['name']} does not load on Hermes {yours}", [prof["name"]],
+        [f"The version you have supports Hermes {ceiling}. Yours is {yours}."],
+        meaning=("Hermes skips a plugin whose supported range leaves out the version you run, so its tools "
+                 "and commands are missing even though it shows as enabled."),
+        todo=todo, about=_about(prof))
 
 
 def _update_finding(prof, hermes_version=None):
@@ -272,6 +295,9 @@ def check(
                 meaning=("Nous took it out of the catalog, usually for safety or because it no longer meets "
                          "the catalog's rules. It will not get updates."),
                 todo=[f"Remove it: {_run('remove', prof)}"], about=_about(prof)))
+        blocked = _wont_load_finding(prof, hermes_version)
+        if blocked:
+            findings.append(blocked)
         if prof["installed_sha"] and prof["catalog_sha"] and prof["installed_sha"] != prof["catalog_sha"]:
             findings.append(_update_finding(prof, hermes_version))
         issues = settings.issue_texts(prof["known_issues"])

@@ -249,7 +249,36 @@ def run_whats_new(ctx, mark_seen: bool = False) -> dict[str, Any]:
 
 
 def _recent_sessions():
-    """(row, messages) pairs for recent sessions, read-only. Message text stays local."""
+    """(row, messages) pairs for recent sessions, read-only. Message text stays local.
+
+    Reads through Hermes's storage interface (persistence_assembly). Hermes 1.0 keeps the old
+    hermes_state.SessionDB only as a deprecated stand-in, so that is the fallback for a Hermes
+    from before the storage interface.
+    """
+    try:
+        from persistence.conversation.sessions import SessionOrder, SessionQuery, SessionWindow
+        from persistence_assembly import open_persistence_reader, profile_scope
+    except ImportError:
+        yield from _recent_sessions_legacy()
+        return
+    cutoff = time.time() - usage.WINDOW_DAYS * 86400
+    query, window = SessionQuery(order=SessionOrder.LAST_ACTIVE), SessionWindow(limit=MAX_SESSIONS)
+    with open_persistence_reader(profile_scope().profile_dir) as store:
+        try:  # previews are text Scout does not need; older Hermes has no switch for them
+            entries = store.sessions.list_sessions(query, window, include_preview=False)
+        except TypeError:
+            entries = store.sessions.list_sessions(query, window)
+        for entry in entries:
+            row = entry.as_list_row()
+            if float(row.get("last_active") or row.get("started_at") or 0) < cutoff:
+                continue
+            if not row.get("message_count"):
+                continue
+            yield row, [m.as_wire_row() for m in store.messages.read_transcript(row["id"])]
+
+
+def _recent_sessions_legacy():
+    """The same pairs through hermes_state.SessionDB, for a Hermes without the storage interface."""
     from hermes_state import SessionDB
 
     db = SessionDB(read_only=True)

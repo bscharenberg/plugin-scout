@@ -18,6 +18,8 @@ hermes plugins install plugin-scout
 hermes plugins enable plugin-scout
 ```
 
+Works with Hermes 0.23 and later, including the 1.0 releases (checked with `hermes plugins validate` on Hermes 1.0.4, Dec 15, 2026).
+
 ![Plugin Scout in the Hermes dashboard: setup advisor overview](docs/screenshots/overview.png)
 
 | A pick, with what it does with your data | A clash, explained, with what to do |
@@ -64,7 +66,7 @@ Hermes routes these to Plugin Scout's tools. Slash commands do the same things i
 
 The agent has eight tools: `scout_start`, `scout_picks`, `scout_interests`, `scout_profile`, `scout_conflicts`, `scout_weekly`, `scout_whats_new` and `scout_dismiss`.
 
-**In Hermes Desktop and the Webapp.** Plugin Scout adds a **Plugin Scout** page with a button in the sidebar (a sparkle). Hermes ships the Desktop half of a plugin switched off, so turn it on once in **Hermes Market → Plugins** (or **Capabilities → Plugins** in the classic layout). Tap what you want Hermes to handle, see your picks with what each does, why it fits and what it does with your data, copy an install command, skip a pick, and check your setup, all on one page. The Webapp, the browser version of Desktop, shows the same page.
+**In Hermes Desktop and the Webapp.** Plugin Scout adds a **Plugin Scout** page with a sparkle button on the left rail (a sidebar row in the classic layout). Hermes ships the Desktop half of a plugin switched off, so turn it on once in **Hermes Market → Plugins** (or **Capabilities → Plugins** in the classic layout). Tap what you want Hermes to handle, see your picks with what each does, why it fits and what it does with your data, copy an install command, skip a pick, and check your setup, all on one page. The Webapp, the browser version of Desktop, shows the same page.
 
 **In the old web dashboard.** The **Plugin Scout** tab in `hermes dashboard` still works for now. Hermes has deprecated that dashboard and its plugin tabs in favor of Desktop and the Webapp, and `hermes gateway migrate --backends` moves its address over to the Webapp, so the Desktop page is the one to use.
 

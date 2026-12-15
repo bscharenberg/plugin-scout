@@ -12,6 +12,7 @@ except ImportError:  # loaded as a plain module (tests)
 _LABEL = {
     "conflict": "CONFLICT",
     "pulled": "PULLED",
+    "hermes": "YOUR HERMES",
     "likely": "CAUTION",
     "settings": "YOUR SETTINGS",
     "overlap": "OVERLAP",
@@ -49,7 +50,7 @@ def conflicts_text(findings: list[dict[str, Any]], plugin_count: int, limit: int
     return "\n".join(lines)
 
 
-HEADS_UP = ("settings", "update", "known_issue")
+HEADS_UP = ("hermes", "settings", "update", "known_issue")
 CLASHES = ("conflict", "likely")
 
 
@@ -229,7 +230,7 @@ def whats_new_text(changes: dict[str, list], since: str, catalog_size: int, limi
 def digest_text(findings: list[dict[str, Any]], relevant: list[dict[str, Any]],
                 changes: dict[str, list], since: str, catalog_size: int) -> str:
     """The weekly note: only what matters to you, then one line on the rest."""
-    to_act = [f for f in findings if f["kind"] in ("conflict", "pulled", "likely", "settings", "update")]
+    to_act = [f for f in findings if f["kind"] in ("conflict", "pulled", "hermes", "likely", "settings", "update")]
     total = len(changes["new"]) + len(changes["updated"]) + len(changes["removed"])
     rest = (f"Catalog since {since}: {len(changes['new'])} new, {len(changes['updated'])} updated, "
             f"{len(changes['removed'])} removed ({catalog_size} plugins listed).")
