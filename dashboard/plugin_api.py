@@ -79,7 +79,7 @@ def _topics(core, profile: dict[str, Any], limit: int = 6) -> list[dict[str, Any
 
 
 def _findings(findings: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    from_label = {"conflict": "Conflict", "pulled": "Pulled", "likely": "Caution", "settings": "Your settings",
+    from_label = {"conflict": "Conflict", "pulled": "Pulled", "hermes": "Your Hermes", "likely": "Caution", "settings": "Your settings",
                   "overlap": "Overlap", "update": "Update", "known_issue": "Known issue"}
     return [{"kind": f["kind"], "label": from_label.get(f["kind"], f["kind"]), "title": f["title"],
              "evidence": f["evidence"][:4], "severity": f["severity"], "meaning": f.get("meaning", ""),

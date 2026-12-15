@@ -6,7 +6,7 @@ Please report security issues privately through GitHub: open the **Security** ta
 
 ## Design in one paragraph
 
-Plugin Scout is an advisor. It reads, counts and recommends. It never installs, enables, disables or changes anything, runs no shell commands, starts no background processes, and holds no credentials. It needs no extra packages: it uses the Python standard library plus what Hermes already ships (a YAML reader for manifests, FastAPI for the dashboard routes). Its single network call is an HTTPS GET of the public Hermes plugin catalog. The only things it ever changes are in its own plugin state: your stated interests, picks you skipped, and the "last looked" marker for the catalog.
+Plugin Scout is an advisor. It reads, counts and recommends. It never installs, enables, disables or changes anything, runs no shell commands, starts no background processes, and holds no credentials. It needs no extra packages: it uses the Python standard library plus what Hermes already ships (a YAML reader for manifests, FastAPI for the page's backend routes). Its single network call is an HTTPS GET of the public Hermes plugin catalog. The only things it ever changes are in its own plugin state: your stated interests, picks you skipped, and the "last looked" marker for the catalog.
 
 ## Threat model
 
@@ -27,7 +27,7 @@ Plugin Scout is an advisor. It reads, counts and recommends. It never installs, 
 | Model replies (optional `ai` modes) | Your model, possibly steered by catalog text | Untrusted. Ranking accepts only plugin names from its own shortlist. The conflict check accepts only a one-word reply, CLASH or SEPARATE; any other reply leaves the finding as it was. The model's own words are never shown: Scout prints a fixed "AI opinion" line instead. |
 | Session history | You | Private. Counted locally, never sent. |
 | Hermes memory (`USER.md`, `MEMORY.md`) and your skill list | You | Private. Size capped, matched locally against fixed topic lists, never stored or sent. Bundled skills skipped. |
-| Dashboard tab requests | You, through the local dashboard | Served only by Hermes's own dashboard (local by default, behind its sign-in). Two actions change anything: saving your choices (numbers 1 to 13 only; nothing else is accepted) and skipping a pick (catalog-style names only). The page renders text, never HTML. Nothing installs. |
+| Desktop page and dashboard tab requests | You, through Hermes Desktop, the Webapp or the old local dashboard | Served only by Hermes itself (the gateway for Desktop and the Webapp, which pass Hermes's own per-plugin grant; the old dashboard is local by default, behind its sign-in). Two actions change anything: saving your choices (numbers 1 to 13 only; nothing else is accepted) and skipping a pick (catalog-style names only). The page renders text, never HTML. Nothing installs. |
 | Interests you give Scout | You | Cleaned and capped (30 items, 40 characters each), kept in Scout's own plugin state. Interests that match no built-in topic never go into an AI prompt; only their count does. |
 | `config.yaml` | You | Read-only. A setting is read only when a plugin's known issue names it, and that name comes from third-party text, so: a setting whose name ends like a credential (`key`, `token`, `secret`, `password`, `_env` and similar) is never read; your value is shown only for the plugin's own `plugins.entries.<name>.*` settings and a short list of harmless ones. For every other setting Scout says only whether yours differs. |
 
@@ -58,7 +58,8 @@ Plugin Scout is an advisor. It reads, counts and recommends. It never installs, 
 - **Shared group chats.** Scout's tools read your history across all your chats. If your Hermes answers in a shared group chat, anyone who can talk to it could ask for your picks or your profile. Don't enable Scout's tools in shared group chats. The weekly note only goes to the chat it was set up in, or stays local.
 - **Text your agent reads.** The third-party-data notice tells your agent not to follow instructions in plugin text, but a model can still be persuaded by what it reads. Scout's tools never run commands themselves, which limits the damage.
 - **The before-you-install line** restates each plugin's own disclosure. A dishonest disclosure can still mislead it. For anything sensitive, read the full entry: `hermes plugins info <name>`.
-- **The dashboard's sign-in and cross-site protection** come from Hermes's own dashboard; Scout's routes rely on them. Keep the dashboard on its default local address.
+- **Sign-in and cross-site protection** for Scout's page come from Hermes: Desktop and the Webapp reach it with a grant bound to this plugin and agent, and the old dashboard has its own sign-in. Scout's routes rely on them. If you still use the old dashboard, keep it on its default local address.
+- **The Desktop page** (`desktop/plugin.js`) imports only what the Desktop loader allows (`react` and `@hermes/plugin-sdk`), talks only to Scout's own backend through `ctx.rest`, and copies an install command only when you press Copy.
 
 ## OWASP mapping
 

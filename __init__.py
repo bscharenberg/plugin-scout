@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from . import catalog, conflicts, installed, report, sanitize, settings, usage
+from . import catalog, compat, conflicts, installed, report, sanitize, settings, usage
 
 logger = logging.getLogger(__name__)
 PLUGIN = "plugin-scout"
@@ -214,7 +214,7 @@ def run_conflicts(ctx, ai_check: bool = False) -> dict[str, Any]:
     findings = conflicts.check(
         plugins, idx, removed=loaded["catalog"]["removed"],
         active_memory_provider=memory_cfg.get("provider") if isinstance(memory_cfg, dict) else None,
-        config=cfg,
+        config=cfg, hermes_version=compat.hermes_version(),
     )
     if ai_check and getattr(ctx, "llm", None) is not None:
         findings = conflicts.verify_with_llm(findings, idx, _ask_model(ctx))
@@ -249,7 +249,36 @@ def run_whats_new(ctx, mark_seen: bool = False) -> dict[str, Any]:
 
 
 def _recent_sessions():
-    """(row, messages) pairs for recent sessions, read-only. Message text stays local."""
+    """(row, messages) pairs for recent sessions, read-only. Message text stays local.
+
+    Reads through Hermes's storage interface (persistence_assembly). Hermes 1.0 keeps the old
+    hermes_state.SessionDB only as a deprecated stand-in, so that is the fallback for a Hermes
+    from before the storage interface.
+    """
+    try:
+        from persistence.conversation.sessions import SessionOrder, SessionQuery, SessionWindow
+        from persistence_assembly import open_persistence_reader, profile_scope
+    except ImportError:
+        yield from _recent_sessions_legacy()
+        return
+    cutoff = time.time() - usage.WINDOW_DAYS * 86400
+    query, window = SessionQuery(order=SessionOrder.LAST_ACTIVE), SessionWindow(limit=MAX_SESSIONS)
+    with open_persistence_reader(profile_scope().profile_dir) as store:
+        try:  # previews are text Scout does not need; older Hermes has no switch for them
+            entries = store.sessions.list_sessions(query, window, include_preview=False)
+        except TypeError:
+            entries = store.sessions.list_sessions(query, window)
+        for entry in entries:
+            row = entry.as_list_row()
+            if float(row.get("last_active") or row.get("started_at") or 0) < cutoff:
+                continue
+            if not row.get("message_count"):
+                continue
+            yield row, [m.as_wire_row() for m in store.messages.read_transcript(row["id"])]
+
+
+def _recent_sessions_legacy():
+    """The same pairs through hermes_state.SessionDB, for a Hermes without the storage interface."""
     from hermes_state import SessionDB
 
     db = SessionDB(read_only=True)
@@ -366,6 +395,11 @@ def _public(picks: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return out
 
 
+def _wont_install(cat: dict[str, Any]) -> set[str]:
+    """Plugins Hermes would refuse here: they need a newer Hermes, or run on another system only."""
+    return compat.unfit(cat["entries"], compat.hermes_version(), compat.this_os())
+
+
 def run_picks(ctx, ai_rank: bool = False, limit: int = 3) -> dict[str, Any]:
     loaded = _load_catalog()
     cat = loaded["catalog"]
@@ -373,7 +407,8 @@ def run_picks(ctx, ai_rank: bool = False, limit: int = 3) -> dict[str, Any]:
     have = {p.get("catalog_name") or p["name"] for p in _installed()}
     dismissed = set(ctx.state.get("dismissed") or [])
     pulled = {r["name"] for r in cat["removed"]}
-    pool = usage.candidates(profile, cat["entries"], exclude=have | dismissed | pulled | {PLUGIN})
+    pool = usage.candidates(profile, cat["entries"],
+                            exclude=have | dismissed | pulled | {PLUGIN} | _wont_install(cat))
     if ai_rank and getattr(ctx, "llm", None) is not None:
         picks = usage.rank_with_llm(profile, pool, catalog.index(cat), _ask_model(ctx), limit=limit)
     else:
@@ -399,7 +434,7 @@ def run_weekly(ctx, mark_seen: bool = False) -> dict[str, Any]:
     have = {p.get("catalog_name") or p["name"] for p in _installed()}
     dismissed = set(ctx.state.get("dismissed") or [])
     relevant = usage.relevant_new(profile, new["changes"]["new"], cat["entries"],
-                                  exclude=have | dismissed | {PLUGIN})
+                                  exclude=have | dismissed | {PLUGIN} | _wont_install(cat))
     text = report.digest_text(checked["findings"], relevant, new["changes"], new["since"],
                               len(cat["entries"])) + _stale_note(loaded)
     return {"findings": checked["findings"], "relevant_new": _public(relevant),

@@ -76,6 +76,36 @@ class CatalogMatches(unittest.TestCase):
             self.assertNotIn(topic, _topics(_entry(text)), f"{topic}: {text}")
 
 
+class DecemberRound(unittest.TestCase):
+    """Wording added on Dec 7, 2026. The look-alikes were wrong matches the first draft made in the live catalog."""
+
+    def test_real_wording_matches(self):
+        cases = {
+            "calendar": "Google Meet for Hermes: the agent joins a meet.google.com call you give it.",
+            "shopping": "Walmart prices: search walmart.com and read a product's price history.",
+            "finance": "Lists recent SEC EDGAR filings for a ticker.",
+            "coding": "Exact, local triage of SARIF static-analysis results.",
+            "agent checks": "Provenance for everything the agent produces.",
+            "token costs": "Shows where Hermes silently shrinks what the model sees.",
+            "chat apps": "QQ Bot platform adapter for Hermes.",
+            "security": "Audit-first Hermes tool governance with per-event approval.",
+        }
+        for topic, text in cases.items():
+            self.assertIn(topic, _topics(_entry(text)), topic)
+
+    def test_look_alike_wording_is_not_a_match(self):
+        cases = {
+            "security": "Aave positions, rewards, DAO governance and swap quotes.",
+            "learning": "Passes a voice ID and any pronunciation-dictionary locator to the API.",
+            "agent checks": "Offline backup integrity, freshness and required-file checks.",
+            "chat apps": "A VPN over Nostr keys.",
+            "hermes desktop": "Reads novels with CJK line breaking.",
+            "research": "Agent news, written, fact-checked and voiced by agents.",
+        }
+        for topic, text in cases.items():
+            self.assertNotIn(topic, _topics(_entry(text)), f"{topic}: {text}")
+
+
 class AnswerKey(unittest.TestCase):
     KEY = json.loads((Path(__file__).resolve().parent / "fixtures" / "coverage_labels.json").read_text())
 

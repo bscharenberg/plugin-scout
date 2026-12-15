@@ -88,6 +88,17 @@ def issues(values: Any) -> list[str]:
     return [i for i in out if i][:MAX_ISSUES]
 
 
+PLATFORM = re.compile(r"^[a-z0-9]{1,20}$")
+
+
+def platforms(values: Any) -> list[str]:
+    """Operating systems a plugin is limited to (empty means every system), lowercased."""
+    if not isinstance(values, list):
+        return []
+    out = [v.strip().lower() for v in values[:10] if isinstance(v, str)]
+    return [v for v in dict.fromkeys(out) if PLATFORM.fullmatch(v)]
+
+
 def catalog_entry(raw: Any) -> Optional[dict[str, Any]]:
     """Only the fields this plugin uses, cleaned. None when the name is not valid."""
     if not isinstance(raw, dict):
@@ -104,6 +115,7 @@ def catalog_entry(raw: Any) -> Optional[dict[str, Any]]:
     sha = str(raw.get("sha") or "").strip().lower()
     entry["sha"] = sha if SHA.fullmatch(sha) else None
     entry["known_issues"] = issues(raw.get("known_issues"))
+    entry["platforms"] = platforms(raw.get("platforms"))
     caps = raw.get("capabilities") if isinstance(raw.get("capabilities"), dict) else {}
     entry["capabilities"] = {k: tool_names(caps.get(k))
                              for k in ("provides_tools", "provides_hooks", "provides_middleware", "requires_env")}

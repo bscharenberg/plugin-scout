@@ -117,6 +117,8 @@ def read_manifest(plugin_dir: Path) -> Optional[dict[str, Any]]:
         "match_names": sorted({shown, raw_name.strip()[:64], plugin_dir.name}),
         "version": sanitize.clean(version, 64) if isinstance(version, (str, int, float)) else "",
         "folder": sanitize.clean(plugin_dir.name, 64),
+        # The range Hermes checks before it loads this copy (it reads the installed manifest).
+        "requires_hermes": sanitize.clean(data.get("requires_hermes"), 40),
     }
     for key in _LIST_KEYS:
         value = data.get(key, caps.get(key, []))
